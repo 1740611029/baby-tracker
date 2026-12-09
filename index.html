@@ -6,8 +6,12 @@
   <meta name="theme-color" content="#FAF7F2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="宝宝记录" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>宝宝成长记录</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script>
     // 弱网/切网导致脚本拉取失败时的兜底：先自动重试一次，仍失败就给出手动重试入口，
     // 避免停在白屏或「按钮点了没反应」。
@@ -56,5 +60,13 @@
 <body>
   <div id="app"></div>
   <script type="module" src="/src/main.js"></script>
+  <script>
+    // 桌面图标冷启动加速；注册失败不影响主应用
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {})
+      })
+    }
+  </script>
 </body>
 </html>
